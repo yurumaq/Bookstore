@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2>{{ book.title }}</h2>
+        <p><strong>Автор:</strong> {{ book.author }}</p>
+        <p><strong>Категория:</strong> {{ book.category }}</p>
+        <p><strong>Год:</strong> {{ book.year }}</p>
+        <p><strong>Цена покупки:</strong> {{ book.price }} ₽</p>
+        <p><strong>Цена аренды за месяц:</strong> {{ book.rent_price_per_month }} ₽</p>
+        <p><strong>Статус:</strong> {{ book.status }}</p>
+        <p><strong>Доступность:</strong> {{ "Да" if book.is_available else "Нет" }}</p>
+
+        {% if book.is_available and current_user.is_authenticated %}
+        <form method="post" action="{{ url_for('rent_book', book_id=book.id) }}" class="mt-3">
+            <div class="mb-3">
+                <label class="form-label">Действие:</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="rent_type" value="purchase" id="purchase">
+                    <label class="form-check-label" for="purchase">Купить</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="rent_type" value="rent" id="rent" checked>
+                    <label class="form-check-label" for="rent">Арендовать</label>
+                </div>
+            </div>
+            <div class="mb-3" id="duration-group">
+                <label class="form-label">Срок аренды:</label>
+                <select name="duration" class="form-select">
+                    <option value="0.5">2 недели</option>
+                    <option value="1">1 месяц</option>
+                    <option value="3">3 месяца</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success">Подтвердить</button>
+        </form>
+        {% elif not current_user.is_authenticated %}
+        <p><a href="{{ url_for('login') }}">Войдите</a>, чтобы купить или арендовать.</p>
+        {% else %}
+        <p class="text-danger">Книга временно недоступна.</p>
+        {% endif %}
+    </div>
+</div>
+<a href="{{ url_for('index') }}" class="btn btn-secondary mt-3">Назад</a>
+{% endblock %}

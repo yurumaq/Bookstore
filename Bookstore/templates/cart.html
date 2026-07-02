@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Мои книги</h1>
+<h3>Активные аренды</h3>
+{% if active_rentals %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Книга</th>
+            <th>Автор</th>
+            <th>Дата начала</th>
+            <th>Дата окончания</th>
+            <th>Срок (мес.)</th>
+            <th>Статус</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for rent in active_rentals %}
+        <tr>
+            <td>{{ rent.book.title }}</td>
+            <td>{{ rent.book.author }}</td>
+            <td>{{ rent.start_date.strftime('%d.%m.%Y') }}</td>
+            <td>{{ rent.end_date.strftime('%d.%m.%Y') if rent.end_date else '—' }}</td>
+            <td>{{ rent.duration_months if rent.duration_months else 'Покупка' }}</td>
+            <td>
+                {% if rent.end_date and rent.end_date < now %}
+                <span class="badge bg-danger">Просрочена</span>
+                {% else %}
+                <span class="badge bg-success">Активна</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>У вас нет активных аренд.</p>
+{% endif %}
+
+<h3 class="mt-4">История покупок</h3>
+{% if purchases %}
+<table class="table table-striped">
+    <thead>
+        <tr><th>Книга</th><th>Автор</th><th>Дата покупки</th><th>Цена</th></tr>
+    </thead>
+    <tbody>
+        {% for rent in purchases %}
+        <tr>
+            <td>{{ rent.book.title }}</td>
+            <td>{{ rent.book.author }}</td>
+            <td>{{ rent.start_date.strftime('%d.%m.%Y') }}</td>
+            <td>{{ rent.book.price }} ₽</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Вы ещё не покупали книги.</p>
+{% endif %}
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary mt-3">На главную</a>
+{% endblock %}

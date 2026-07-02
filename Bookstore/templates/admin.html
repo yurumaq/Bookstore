@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Панель администратора</h1>
+<a href="{{ url_for('admin_add_book') }}" class="btn btn-primary mb-3">Добавить книгу</a>
+<a href="{{ url_for('admin_rentals') }}" class="btn btn-warning mb-3">Управление арендами</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Цена</th>
+            <th>Статус</th>
+            <th>Доступна</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.price }} ₽</td>
+            <td>{{ book.status }}</td>
+            <td>{{ "Да" if book.is_available else "Нет" }}</td>
+            <td>
+                <a href="{{ url_for('admin_edit_book', book_id=book.id) }}" class="btn btn-sm btn-info">Изменить</a>
+                <a href="{{ url_for('admin_delete_book', book_id=book.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Удалить?')">Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

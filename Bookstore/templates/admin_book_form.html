@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ "Редактировать" if book else "Добавить" }} книгу</h1>
+<form method="post">
+    <div class="mb-3">
+        <label>Название</label>
+        <input type="text" name="title" class="form-control" value="{{ book.title if book else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Автор</label>
+        <input type="text" name="author" class="form-control" value="{{ book.author if book else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Категория</label>
+        <input type="text" name="category" class="form-control" value="{{ book.category if book else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Год</label>
+        <input type="number" name="year" class="form-control" value="{{ book.year if book else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Цена покупки (₽)</label>
+        <input type="number" step="0.01" name="price" class="form-control" value="{{ book.price if book else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Цена аренды за месяц (₽)</label>
+        <input type="number" step="0.01" name="rent_price" class="form-control" value="{{ book.rent_price_per_month if book else '' }}" required>
+    </div>
+    <div class="mb-3 form-check">
+        <input type="checkbox" name="is_available" class="form-check-input" id="avail" {% if book and book.is_available %}checked{% endif %}>
+        <label for="avail" class="form-check-label">Доступна для заказа</label>
+    </div>
+    <div class="mb-3">
+        <label>Статус</label>
+        <select name="status" class="form-select">
+            <option value="в наличии" {% if book and book.status= ='в наличии' %}selected{% endif %}>В наличии</option>
+            <option value="нет в наличии" {% if book and book.status= ='нет в наличии' %}selected{% endif %}>Нет в наличии</option>
+            <option value="ожидается" {% if book and book.status= ='ожидается' %}selected{% endif %}>Ожидается</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success">Сохранить</button>
+    <a href="{{ url_for('admin_panel') }}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

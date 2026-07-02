@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Управление арендами</h1>
+<h3>Активные аренды</h3>
+<table class="table">
+    <thead>
+        <tr><th>Пользователь</th><th>Книга</th><th>Дата начала</th><th>Дата окончания</th><th>Просрочена</th></tr>
+    </thead>
+    <tbody>
+        {% for rent in rentals %}
+        <tr>
+            <td>{{ rent.user.username }}</td>
+            <td>{{ rent.book.title }}</td>
+            <td>{{ rent.start_date.strftime('%d.%m.%Y') }}</td>
+            <td>{{ rent.end_date.strftime('%d.%m.%Y') if rent.end_date else 'Покупка' }}</td>
+            <td>
+                {% if rent.end_date and rent.end_date < now %}
+                <span class="badge bg-danger">Просрочена</span>
+                {% else %}
+                <span class="badge bg-success">В срок</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<h3>Просроченные аренды (напоминания)</h3>
+<ul>
+    {% for rent in overdue %}
+    <li>
+        {{ rent.user.username }} – {{ rent.book.title }} (окончена {{ rent.end_date.strftime('%d.%m.%Y') }})
+        {% if not rent.reminder_sent %}
+        <span class="text-success">Напоминание отправлено (автоматически)</span>
+        {% else %}
+        <span class="text-muted">Уже напоминали</span>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+<a href="{{ url_for('admin_panel') }}" class="btn btn-secondary">Назад</a>
+{% endblock %}
